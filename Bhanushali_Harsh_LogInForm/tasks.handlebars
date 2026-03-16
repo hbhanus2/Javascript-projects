@@ -1,0 +1,52 @@
+<!-- home page for the user with tasks, add task and a button to set task as complete-->
+<h1>Welcome, {{username}}</h1>
+<h2>Your Task List</h2>
+<!-- tasks in table (just for the extra credit) -->
+<table>
+    <thead>
+        <tr>
+            <th>Task Description</th>
+            <th>Status</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        {{#each tasks}}
+        <tr>
+            <td>
+                {{#if this.is_complete}}
+                    <span style="text-decoration: line-through;">{{this.task_desc}}</span>
+                {{else}}
+                    {{this.task_desc}}
+                {{/if}}
+            </td>
+            <td>
+                {{#if this.is_complete}}
+                    Completed
+                {{else}}
+                    Not Completed
+                {{/if}}
+            </td>
+            <td>
+                {{#if this.is_complete}}
+                    <span>(Completed)</span>
+                {{else}}
+                    
+        <form action="/complete_task" method="POST" style="display: inline;">
+                        <input type="hidden" name="task_id" value="{{this.task_id}}">
+                        <button type="submit">Mark as Complete</button>
+                    </form>
+                {{/if}}
+            </td>
+        </tr>
+        {{/each}}
+    </tbody>
+</table>
+
+<h3>Add New Task</h3>
+<form action="/add_task" method="POST">
+    <label for="task_desc">Task Description:</label>
+    <input type="text" id="task_desc" name="task_desc" required>
+    <button type="submit">Add Task</button>
+</form>
+<a href="/logout">Logout</a>

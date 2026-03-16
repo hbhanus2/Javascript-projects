@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Task List</title>
+</head>
+<body>
+    <h1>Welcome, {{username}}</h1>
+    <h2>Your Task List</h2>
+
+    <ul>
+        {{#each tasks}}
+        <li>
+            <form action="/complete_task" method="POST" style="display: inline;">
+                <input type="hidden" name="task_id" value="{{this.task_id}}">
+                {{#if this.is_complete}}
+                    <span style="text-decoration: line-through;">{{this.task_desc}}</span>
+                    <span>(Completed)</span>
+                {{else}}
+                    <span>{{this.task_desc}}</span>
+                    <button type="submit">Mark as Complete</button>
+                {{/if}}
+            </form>
+        </li>
+        {{/each}}
+    </ul>
+
+    <h3>Add New Task</h3>
+    <form action="/add_task" method="POST">
+        <label for="task_desc">Task Description:</label>
+        <input type="text" id="task_desc" name="task_desc" required>
+        <button type="submit">Add Task</button>
+    </form>
+
+    <a href="/logout">Logout</a>
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connect 4 Game</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<div class="container">
+    <h1>Welcome to Connect 4</h1>
+
+    <!-- game start screen -->
+    <div id="opening">
+        <button id="startGameButton">Start Game</button>
+    </div>
+
+    <!-- player input screen for entering names -->
+    <div id="player-input-section" style="display: none;">
+        <input type="text" id="player1Name" placeholder="Enter Player 1 Name">
+        <input type="text" id="player2Name" placeholder="Enter Player 2 Name">
+        <button id="submitNamesButton">Submit Names</button>
+    </div>
+
+    <!-- game board display -->
+    <pre id="board" style="display: none;"></pre>
+    
+    <!-- input for player moves -->
+    <div id="player-input" style="display: none;">
+        <input type="text" id="playerMoveInput" placeholder="">
+        <button id="playerMoveButton">column number</button>
+    </div>
+
+    <!-- uutput display for messages -->
+    <div id="output"></div>
+</div>
+
+<script src="index.js"></script>
+</body>
+</html>

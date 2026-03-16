@@ -1,0 +1,31 @@
+<!-- for home page-->
+<h1>Welcome!!!</h1>
+
+<div>
+  {{#if messages.length}}
+    {{#each messages}}
+      <div>
+        <strong>{{this.username}}:</strong> {{this.content}}
+        <em>({{this.timestamp}})</em>
+      </div>
+    {{/each}}
+  {{else}}
+    <p>Login into your account to see the messages</p>
+  {{/if}}
+</div>
+
+{{#if username}}
+  <h3>Post a Message</h3>
+  <form action="/message" method="POST">
+    <textarea name="message" required></textarea>
+    <button type="submit">Post Message</button>
+  </form>
+  <p><a href="/logout"><button>Logout</button></a></p>
+{{else}}
+  <p>
+    <a href="/register"><button>Register</button></a>
+    <a href="/login"><button>Login</button></a>
+  </p>
+{{/if}}
+
+
